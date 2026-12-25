@@ -225,6 +225,7 @@ function tap(px, py) {
 addEventListener('keydown', (e) => { if (e.target.matches && e.target.matches('input,textarea')) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[k] = 1; if ((k === 'e' || k === ' ') && !e.repeat) { e.preventDefault(); if (fishing) fishing.e.dispatchEvent(new PointerEvent('pointerdown')); else if (!modal) actDown(); } if (k === 'Escape' && modal && $('.x', modal.el)) closeUI(); });
 addEventListener('keyup', (e) => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; delete keys[k]; if (k === 'e' || k === ' ') { if (fishing) fishing.down = 0; actUp(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (mode === 'play') save(); joy = null; jEl.hidden = true; hold = null; keys = {}; if (au) au.c.suspend().catch(() => { }); } else if (au) au.c.resume().catch(() => { }); });
+for (const t of ['pointerup', 'touchend']) addEventListener(t, () => { if (au) startAudio(); }, { passive: true }); // en iPhone solo soltar el dedo reactiva el sonido
 addEventListener('pagehide', () => { if (mode === 'play') save(); }); addEventListener('blur', () => { keys = {}; }); addEventListener('focusout', () => setTimeout(() => scrollTo(0, 0), 60)); addEventListener('resize', resize); addEventListener('pointerdown', () => { if (au && au.c.state !== 'running') au.c.resume().catch(() => { }); }, true);
 for (const t of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(t, (e) => e.preventDefault()); document.addEventListener('touchmove', (e) => { if (!e.target.closest('.pb,.dlg,textarea,input')) e.preventDefault(); }, { passive: false });
 // ---------- Sin conexión ----------
@@ -240,7 +241,10 @@ async function offline() {
       await new Promise((r) => setTimeout(r, 300));
     }
     setOffline('Aún no está guardado para jugar sin conexión. Ábrelo otra vez con wifi.', false);
-  } catch (e) { setOffline('No se ha podido guardar para jugar sin conexión', false); }
+  } catch (e) { // sin red el registro puede fallar aunque el juego ya esté guardado: manda lo que haya en el móvil
+    let ok = false; try { ok = !!navigator.serviceWorker.controller && !!(await caches.match(new URL('index.html', location.href).href, { cacheName: 'sanborondon-' + VERSION })); } catch { }
+    setOffline(ok ? (navigator.onLine ? '✓ Listo para jugar sin conexión' : '✓ Jugando sin conexión') : 'No se ha podido guardar para jugar sin conexión', ok);
+  }
 }
 // ---------- Arranque ----------
 function demo() { newGame(0, ''); S.demo = 1; S.beast.awake = 1; for (let i = 0; i < 70; i++) { const c = Object.keys(CROPS), x = UP.x + i % 14, y = UP.y + Math.floor(i / 14); delete S.objs[key(x, y)]; S.tiles[key(x, y)] = { t: 1, w: 1, c: { id: c[Math.floor(x / 1) % c.length], g: 9 } }; } for (let i = 0; i < 70; i++) { const c = ['berros', 'papa', 'millo', 'seta'], x = LOWF.x + i % 14, y = LOWF.y + Math.floor(i / 14), k = key(x, y); delete S.objs[k]; if (x !== 20) S.tiles[k] = { t: 1, w: 1, c: { id: c[(y - LOWF.y) % 4], g: x % 5 ? 9 : 1 } }; } S.rng = 5; for (let i = 0; i < 3; i++) addAnimal('gallina'); addAnimal('cabra'); syncAnimals(); }

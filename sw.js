@@ -1,7 +1,7 @@
 // San Borondón: guarda el juego entero en el móvil para jugar sin conexión.
 // Solo toca cachés con su propio prefijo: el dominio lo comparten otros juegos.
 const PREFIX = 'sanborondon-';
-const VERSION = '1.0';
+const VERSION = '1.0.1';
 const CACHE = PREFIX + VERSION;
 const FILES = ['index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
