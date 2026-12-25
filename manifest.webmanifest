@@ -1,0 +1,17 @@
+{
+  "name": "San Borondón",
+  "short_name": "San Borondón",
+  "description": "Una granja sobre el lomo de una isla viva.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d4e6b",
+  "theme_color": "#1d4e6b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

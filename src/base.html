@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>San Borondón</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="San Borondón">
+<meta name="theme-color" content="#1d4e6b"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1d4e6b;color:#fff4e6;font:600 17px/1.4 ui-rounded,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:calc(env(safe-area-inset-top) + 16px) 24px calc(env(safe-area-inset-bottom) + 16px)}
+img{width:132px;image-rendering:pixelated;border-radius:28px;border:4px solid #fff4e6}h1{margin:0;font-size:34px}p{margin:0;max-width:30ch}
+.st{padding:12px 18px;border-radius:14px;background:#123447}.ok{background:#3e8f4a}
+button{font:inherit;color:#3a2230;background:#ffcf6b;border:0;border-bottom:4px solid #c98a2e;border-radius:14px;padding:14px 22px}small{opacity:.75}
+</style></head><body><main>
+<img src="icon-192.png" alt=""><h1>San Borondón</h1>
+<div class="st" id="st" role="status">Guardando el juego en el móvil…</div>
+<p id="how"></p>
+<button id="b">Toques guardados: 0</button>
+<small>Base de prueba · versión __VERSION__</small>
+</main><script>
+const st=document.getElementById('st'),b=document.getElementById('b'),K='sanborondon.prueba';
+let n=+(localStorage.getItem(K)||0);const show=()=>b.textContent='Toques guardados: '+n;show();
+b.onclick=()=>{n++;localStorage.setItem(K,n);show()};
+const app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+document.getElementById('how').textContent=app?'Ahora pon el modo avión, cierra la app del todo y vuelve a abrirla desde el icono.':'En Safari: Compartir → Añadir a pantalla de inicio. Después, ábrelo desde el icono.';
+(async()=>{try{
+  const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});reg.update().catch(()=>{});
+  await navigator.serviceWorker.ready;
+  const c=await caches.open('sanborondon-__VERSION__');
+  for(let i=0;i<40;i++){if(await c.match(new URL('index.html',location.href).href)){st.textContent=navigator.onLine?'Listo para jugar sin conexión':'Funcionando sin conexión';st.className='st ok';return}await new Promise(r=>setTimeout(r,250))}
+  st.textContent='Hay una versión nueva: cierra y vuelve a abrir.';
+}catch(e){st.textContent='No se ha podido guardar: '+e.message}})();
+</script></body></html>
