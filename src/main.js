@@ -243,5 +243,5 @@ async function offline() {
   } catch (e) { setOffline('No se ha podido guardar para jugar sin conexión', false); }
 }
 // ---------- Arranque ----------
-function demo() { newGame(0, ''); S.demo = 1; S.beast.awake = 1; for (let i = 0; i < 70; i++) { const c = Object.keys(CROPS), x = UP.x + i % 14, y = UP.y + Math.floor(i / 14); delete S.objs[key(x, y)]; S.tiles[key(x, y)] = { t: 1, w: 1, c: { id: c[Math.floor(x / 1) % c.length], g: 9 } }; } S.rng = 5; for (let i = 0; i < 3; i++) addAnimal('gallina'); addAnimal('cabra'); syncAnimals(); }
+function demo() { newGame(0, ''); S.demo = 1; S.beast.awake = 1; for (let i = 0; i < 70; i++) { const c = Object.keys(CROPS), x = UP.x + i % 14, y = UP.y + Math.floor(i / 14); delete S.objs[key(x, y)]; S.tiles[key(x, y)] = { t: 1, w: 1, c: { id: c[Math.floor(x / 1) % c.length], g: 9 } }; } for (let i = 0; i < 70; i++) { const c = ['berros', 'papa', 'millo', 'seta'], x = LOWF.x + i % 14, y = LOWF.y + Math.floor(i / 14), k = key(x, y); delete S.objs[k]; if (x !== 20) S.tiles[k] = { t: 1, w: 1, c: { id: c[(y - LOWF.y) % 4], g: x % 5 ? 9 : 1 } }; } S.rng = 5; for (let i = 0; i < 3; i++) addAnimal('gallina'); addAnimal('cabra'); syncAnimals(); }
 buildArt(); resize(); demo(); showTitle(); offline(); requestAnimationFrame(frame);
